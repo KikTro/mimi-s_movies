@@ -55,8 +55,8 @@ export default function HeroBanner({ movie }: { movie: Movie }) {
             transition={{ delay: 0.2, duration: 0.8 }}
             className="flex flex-wrap gap-2 mb-4"
           >
-            <span className="text-[9px] tracking-[0.2em] font-black px-2 py-0.5 bg-blue-600/20 text-blue-400 border border-blue-500/30 rounded uppercase">
-              Trending Title
+            <span className="text-[9px] tracking-[0.2em] font-black px-2 py-0.5 bg-[var(--color-kik-accent)]/20 text-[var(--color-kik-muted)] border border-[var(--color-kik-accent)]/30 rounded uppercase flex items-center gap-1">
+              Trending Title <span className="animate-pulse">💖</span>
             </span>
           </motion.div>
 

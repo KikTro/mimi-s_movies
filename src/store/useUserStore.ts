@@ -64,7 +64,7 @@ export const useUserStore = create<UserState>()(
       clearContinueWatching: () => set({ continueWatching: [] }),
     }),
     {
-      name: 'kikwatch-user-storage',
+      name: 'mimi-movies-user-storage',
     }
   )
 );

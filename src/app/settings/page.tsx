@@ -9,7 +9,7 @@ import {
   Check, 
   Languages,
   Heart,
-  Copy
+  Sparkles
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -51,11 +51,13 @@ export default function SettingsPage() {
     }
   };
 
-  const handleCopyUPI = () => {
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard.writeText('kiktrolabs@ybl');
-      triggerAlert('UPI ID copied to clipboard!', 'success');
-    }
+  const handleLoveBurst = (e: React.MouseEvent) => {
+    const xPercentage = (e.clientX / (typeof window !== 'undefined' ? window.innerWidth : 1)) * 100;
+    const event = new CustomEvent('love-burst', {
+      detail: { x: xPercentage }
+    });
+    window.dispatchEvent(event);
+    triggerAlert('Love burst sent to your screen! 💖', 'success');
   };
 
   if (!mounted) {
@@ -194,52 +196,46 @@ export default function SettingsPage() {
             </div>
           </section>
 
-          {/* 3. Support Us & Buy Me A Coffee (High-End Premium Card shifted to the bottom) */}
-          <section className="bg-gradient-to-br from-purple-950/40 via-indigo-950/30 to-black/20 backdrop-blur-2xl border border-white/10 rounded-3xl p-6 md:p-8 shadow-2xl relative overflow-hidden group transition-all duration-500 hover:border-white/20">
+          {/* 3. A Gift of Love Card */}
+          <section className="bg-gradient-to-br from-pink-950/40 via-purple-950/30 to-black/20 backdrop-blur-2xl border border-pink-500/20 rounded-3xl p-6 md:p-8 shadow-[0_20px_50px_rgba(236,72,153,0.15)] relative overflow-hidden group transition-all duration-500 hover:border-pink-500/30">
             {/* Shimmer Ambient Gradient behind */}
-            <div className="absolute -top-1/4 -right-1/4 w-80 h-80 bg-purple-600/10 rounded-full blur-[100px] pointer-events-none group-hover:bg-purple-600/15 transition-all duration-700 animate-pulse" />
+            <div className="absolute -top-1/4 -right-1/4 w-80 h-80 bg-pink-500/10 rounded-full blur-[100px] pointer-events-none group-hover:bg-pink-500/15 transition-all duration-700 animate-pulse" />
             
             <h2 className="text-xl font-black text-white mb-4 flex items-center gap-2.5 tracking-tight">
-              <Heart className="w-5.5 h-5.5 text-red-500 fill-red-500 animate-pulse" /> Support KikWatch
+              <Heart className="w-5.5 h-5.5 text-pink-500 fill-pink-500 animate-pulse" /> A Gift of Love to My Mimi, Shirsa
             </h2>
             
-            <p className="text-sm text-white/70 leading-relaxed max-w-xl mb-6">
-              Enjoying free cinematic streaming with zero ads and zero subscriptions? Support our platform to keep the servers alive, blazing fast, and forever free. Every coffee counts!
+            <p className="text-sm text-pink-100/80 leading-relaxed max-w-xl mb-6">
+              This little cinematic world is made with absolute adoration and love by your forever boy. This place is yours, now and always. No ads, no subscriptions, no payments—just endless movies, cozy cuddles, and a small token of my heart to yours.
             </p>
 
-            <div className="flex flex-col md:flex-row gap-8 items-center border-t border-white/5 pt-6 mt-2">
-              {/* Payment QR Image (utilizing the newly added public/qr.jpg) */}
-              <div className="relative w-40 h-40 bg-white p-2 rounded-2xl shadow-xl flex-shrink-0 overflow-hidden border border-white/10 select-none flex items-center justify-center">
+            <div className="flex flex-col md:flex-row gap-8 items-center border-t border-pink-500/10 pt-6 mt-2">
+              {/* Romantic Illustration */}
+              <div className="relative w-40 h-40 bg-pink-950/20 p-1.5 rounded-2xl shadow-xl flex-shrink-0 overflow-hidden border border-pink-500/20 select-none flex items-center justify-center">
                 <img 
-                  src="/qr.jpg" 
-                  alt="UPI QR Code" 
-                  className="w-full h-full object-contain rounded-lg"
+                  src="/love_illustration.png" 
+                  alt="Love Illustration" 
+                  className="w-full h-full object-cover rounded-lg"
                 />
               </div>
 
-              {/* UPI ID copy and payment information */}
+              {/* Interactive buttons and copy */}
               <div className="flex-1 flex flex-col gap-4 w-full">
                 <div className="flex flex-col gap-1.5">
-                  <span className="text-xs font-bold text-white/50 uppercase tracking-widest">Pay via any UPI App</span>
-                  <span className="text-sm font-semibold text-white/80">Scan the QR or copy the UPI ID below to pay directly from GPay, PhonePe, Paytm, or BHIM.</span>
+                  <span className="text-xs font-bold text-pink-300 uppercase tracking-widest flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 text-pink-400" /> Made for Shirsa, by her forever
+                  </span>
+                  <span className="text-sm font-medium text-pink-100/70">
+                    Press the button below to trigger a romantic shower of floating pink hearts across your entire screen!
+                  </span>
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-3 mt-1">
-                  <div className="flex-grow flex items-center justify-between bg-black/40 border border-white/10 px-4 py-3 rounded-xl select-text">
-                    <span className="font-mono text-sm font-bold text-white tracking-wider select-all">kiktrolabs@ybl</span>
-                    <button 
-                      onClick={handleCopyUPI}
-                      className="text-white/60 hover:text-white transition-colors ml-2 p-1 hover:scale-105 transition-all cursor-pointer"
-                      title="Copy UPI ID"
-                    >
-                      <Copy className="w-4 h-4" />
-                    </button>
-                  </div>
                   <button 
-                    onClick={handleCopyUPI}
-                    className="px-6 py-3 bg-white text-black hover:bg-white/90 active:scale-95 text-xs font-black rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer self-stretch sm:self-auto uppercase tracking-widest"
+                    onClick={handleLoveBurst}
+                    className="px-8 py-3.5 bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 active:scale-95 text-xs font-black text-white rounded-xl transition-all shadow-lg shadow-pink-500/25 flex items-center justify-center gap-2.5 cursor-pointer uppercase tracking-widest"
                   >
-                    Copy UPI ID
+                    <Heart className="w-4 h-4 fill-white" /> Send a Kiss / Love Burst! 💖
                   </button>
                 </div>
               </div>

@@ -36,11 +36,12 @@ export default function Navbar() {
       <div className="container mx-auto px-4 md:px-8 flex items-center justify-between">
         <div className="flex items-center gap-8">
           <div className="flex flex-col select-none">
-            <Link href="/" className="text-2xl font-bold tracking-tighter text-white leading-none">
-              Kik<span className="text-[var(--color-kik-accent)]">Watch</span>
+            <Link href="/" className="text-2xl font-bold tracking-tighter text-white leading-none flex items-center gap-1.5 hover:scale-102 transition-transform duration-300">
+              Mimi's <span className="text-[var(--color-kik-accent)]">Movies</span>
+              <span className="text-sm animate-love-pulse">💖</span>
             </Link>
-            <span className="text-[9px] text-gray-500 font-semibold tracking-wider mt-1 uppercase">
-              by krishnendu @ KikTro
+            <span className="text-[9px] text-[var(--color-kik-muted)] font-semibold tracking-wider mt-1 uppercase flex items-center gap-1">
+              made with love for Shirsa
             </span>
           </div>
 

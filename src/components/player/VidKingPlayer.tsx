@@ -57,10 +57,10 @@ export default function VidKingPlayer({ movie, season, episode }: VidKingPlayerP
 
   // Use a key to force iframe remount when source changes
   return (
-    <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-black/50 border border-white/10 shadow-2xl shadow-blue-900/20">
+    <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-black/50 border border-white/10 shadow-2xl shadow-pink-950/40">
       {loading && (
         <div className="absolute inset-0 flex items-center justify-center bg-black/80 z-10">
-          <div className="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+          <div className="w-12 h-12 border-4 border-[var(--color-kik-accent)] border-t-transparent rounded-full animate-spin"></div>
         </div>
       )}
       <iframe

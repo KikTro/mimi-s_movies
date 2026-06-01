@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #08080A;
-  --color-foreground: #F8FAFC;
-  --color-kik-bg: #08080A;
-  --color-kik-primary: #0A0A0E;
-  --color-kik-navy: #08080A;
-  --color-kik-accent: #2563EB; /* Royal Blue */
-  --color-kik-cyan: #3B82F6;   /* Blended Cyan-Blue Accent */
-  --color-kik-text: #F8FAFC;
-  --color-kik-muted: #94A3B8;
+  --color-background: #0B070A;
+  --color-foreground: #FFF0F5;
+  --color-kik-bg: #0B070A;
+  --color-kik-primary: #120A10;
+  --color-kik-navy: #0B070A;
+  --color-kik-accent: #EC4899; /* Vibrant Pink */
+  --color-kik-cyan: #F43F5E;   /* Rose Accent */
+  --color-kik-text: #FFF0F5;
+  --color-kik-muted: #F472B6;  /* Soft Pink */
   
   --font-sans: var(--font-inter);
   --font-mono: var(--font-inter);
@@ -29,11 +29,11 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #08080A;
+  background: #0B070A;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(236, 72, 153, 0.15);
   border-radius: 9999px;
 }
 
@@ -44,19 +44,19 @@ body {
 /* Custom Utilities */
 @layer utilities {
   .glass-nav {
-    background-color: rgba(8, 8, 10, 0.6);
+    background-color: rgba(11, 7, 10, 0.6);
     backdrop-filter: blur(24px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(236, 72, 153, 0.1);
   }
   .sidebar-glass {
-    background-color: rgba(8, 8, 10, 0.65);
+    background-color: rgba(11, 7, 10, 0.65);
     backdrop-filter: blur(32px);
-    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    border-right: 1px solid rgba(236, 72, 153, 0.08);
   }
   .glass-card {
-    background-color: rgba(255, 255, 255, 0.03);
+    background-color: rgba(255, 240, 245, 0.02);
     backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(236, 72, 153, 0.1);
   }
   .apple-shadow {
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
@@ -72,3 +72,37 @@ body {
 .animate-scale-slow {
   animation: scaleSlow 25s ease-in-out infinite;
 }
+
+/* Custom romantic pulse & heart float keyframes */
+@keyframes heartBeatPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); filter: drop-shadow(0 0 8px rgba(236, 72, 153, 0.6)); }
+}
+
+.animate-love-pulse {
+  animation: heartBeatPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes driftingHearts {
+  0% {
+    transform: translateY(100vh) translateX(0) scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.75;
+    transform: translateY(90vh) translateX(var(--drift-x, 10px)) scale(1) rotate(10deg);
+  }
+  90% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(-20vh) translateX(var(--drift-x-end, -30px)) scale(0.6) rotate(-30deg);
+    opacity: 0;
+  }
+}
+
+.heart-particle {
+  animation: driftingHearts var(--drift-duration, 10s) linear infinite;
+  animation-delay: var(--drift-delay, 0s);
+}
+

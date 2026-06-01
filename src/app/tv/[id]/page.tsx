@@ -131,7 +131,7 @@ export default async function TVPage({ params }: { params: Promise<{ id: string 
               <h2 className="text-xs tracking-wider uppercase text-gray-500 font-bold mb-5">Principal Cast</h2>
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
                 {cast.map((actor: any) => (
-                  <div key={actor.id} className="flex flex-col items-center text-center bg-white/5 border border-white/5 hover:border-blue-500/30 hover:bg-white/10 transition-all p-4 rounded-2xl shadow-sm">
+                  <div key={actor.id} className="flex flex-col items-center text-center bg-white/5 border border-white/5 hover:border-[var(--color-kik-accent)]/30 hover:bg-white/10 transition-all p-4 rounded-2xl shadow-sm">
                     <img 
                       src={actor.profile_path ? getImageUrl(actor.profile_path, 'w500') : 'https://via.placeholder.com/150?text=No+Photo'}
                       alt={actor.name}

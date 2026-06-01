@@ -9,8 +9,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "KikWatch - Premium Streaming",
-  description: "Experience cinematic movies and TV shows like never before.",
+  title: "Mimi's Movies - Made with Love for Shirsa",
+  description: "Experience cinematic movies and TV shows, hand-crafted with love for Shirsa.",
 };
 
 export default function RootLayout({

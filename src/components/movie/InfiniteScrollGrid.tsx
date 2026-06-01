@@ -72,7 +72,7 @@ export default function InfiniteScrollGrid({ initialMovies, fetchMore }: Infinit
       {hasMore && (
         <div ref={observerTarget} className="w-full flex justify-center py-12">
           {loading && (
-            <div className="w-10 h-10 border-4 border-[var(--color-kik-blue)] border-t-transparent rounded-full animate-spin"></div>
+            <div className="w-10 h-10 border-4 border-[var(--color-kik-accent)] border-t-transparent rounded-full animate-spin"></div>
           )}
         </div>
       )}

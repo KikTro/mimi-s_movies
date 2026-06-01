@@ -38,24 +38,25 @@ export default function SplashScreen({ onComplete }: SplashScreenProps) {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.5, ease: 'easeInOut' }}
-          className="fixed inset-0 z-[9999] flex flex-col items-center justify-between bg-[#05070D] p-8 md:p-12 overflow-hidden select-none"
+          className="fixed inset-0 z-[9999] flex flex-col items-center justify-between bg-[#0B070A] p-8 md:p-12 overflow-hidden select-none"
         >
-          {/* Subtle Ambient Pulsing Royal Blue Gradients */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] md:w-[600px] h-[350px] md:h-[600px] bg-blue-600/10 rounded-full blur-[100px] md:blur-[160px] pointer-events-none animate-pulse -z-10" />
+          {/* Subtle Ambient Pulsing Pink Gradients */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] md:w-[600px] h-[350px] md:h-[600px] bg-[var(--color-kik-accent)]/10 rounded-full blur-[100px] md:blur-[160px] pointer-events-none animate-pulse -z-10" />
 
           {/* Spacer */}
           <div />
 
           {/* Center Brand Group */}
           <div className="flex flex-col items-center text-center max-w-xl">
-            {/* KikWatch Logo */}
+            {/* Mimi's Movies Logo */}
             <motion.h1
               initial={{ scale: 0.85, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-              className="text-5xl md:text-7xl font-bold tracking-tighter text-white"
+              className="text-5xl md:text-7xl font-bold tracking-tighter text-white flex items-center gap-2.5 justify-center"
             >
-              Kik<span className="text-[var(--color-kik-accent)]">Watch</span>
+              Mimi's <span className="text-[var(--color-kik-accent)]">Movies</span>
+              <span className="text-4xl md:text-6xl animate-love-pulse">💖</span>
             </motion.h1>
 
             {/* Subtitle */}
@@ -63,9 +64,9 @@ export default function SplashScreen({ onComplete }: SplashScreenProps) {
               initial={{ y: 25, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.6, duration: 1, ease: 'easeOut' }}
-              className="text-gray-400 text-sm md:text-lg font-medium mt-6 tracking-wide"
+              className="text-[var(--color-kik-muted)] text-sm md:text-lg font-bold mt-6 tracking-wide"
             >
-              Enjoy free streaming while it lasts.
+              A special place made with all my love for Shirsa. ❤️
             </motion.p>
           </div>
 

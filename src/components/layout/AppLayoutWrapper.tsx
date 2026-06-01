@@ -18,6 +18,8 @@ import {
   ChevronRight
 } from 'lucide-react';
 import SplashScreen from './SplashScreen';
+import LoveOverlay from './LoveOverlay';
+import LoveWidget from './LoveWidget';
 
 const menuLinks = [
   { name: 'Home', path: '/', icon: Home },
@@ -56,11 +58,13 @@ export default function AppLayoutWrapper({ children }: { children: React.ReactNo
       {/* 2. Main Application Layout (renders once splash screen finishes fading) */}
       {!splashActive && (
         <div className="flex min-h-screen bg-[var(--color-kik-bg)] text-white overflow-hidden relative z-0">
+          <LoveOverlay />
+          <LoveWidget />
           
-          {/* Apple-Style Mesh Gradients (Cinematic & Prominent Backdrop blobs) */}
-          <div className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-gradient-to-br from-indigo-600/15 via-purple-600/5 to-transparent blur-[120px] pointer-events-none -z-10 animate-pulse" style={{ animationDuration: '10s' }} />
-          <div className="absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vw] rounded-full bg-gradient-to-tl from-blue-600/15 via-cyan-600/5 to-transparent blur-[140px] pointer-events-none -z-10 animate-pulse" style={{ animationDuration: '14s' }} />
-          <div className="absolute top-[40%] right-[10%] w-[40vw] h-[40vw] rounded-full bg-gradient-to-tr from-fuchsia-600/10 via-pink-600/3 to-transparent blur-[130px] pointer-events-none -z-10" />
+          {/* Apple-Style Mesh Gradients (Cinematic & Prominent Backdrop blobs in Pink/Rose) */}
+          <div className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-gradient-to-br from-pink-600/15 via-purple-600/5 to-transparent blur-[120px] pointer-events-none -z-10 animate-pulse" style={{ animationDuration: '10s' }} />
+          <div className="absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vw] rounded-full bg-gradient-to-tl from-rose-600/15 via-fuchsia-600/5 to-transparent blur-[140px] pointer-events-none -z-10 animate-pulse" style={{ animationDuration: '14s' }} />
+          <div className="absolute top-[40%] right-[10%] w-[40vw] h-[40vw] rounded-full bg-gradient-to-tr from-pink-500/10 via-rose-500/3 to-transparent blur-[130px] pointer-events-none -z-10" />
           
           {/* A. Fixed Left-Sidebar Navigation Rail (Desktop with Collapse state) */}
           <aside 
@@ -80,14 +84,14 @@ export default function AppLayoutWrapper({ children }: { children: React.ReactNo
                   className="text-2xl font-bold tracking-tighter text-white leading-none"
                 >
                   {isCollapsed ? (
-                    <span className="flex items-center">K<span className="text-[var(--color-kik-accent)]">W</span></span>
+                    <span className="flex items-center text-white">M<span className="text-[var(--color-kik-accent)]">M</span><span className="text-xs animate-love-pulse ml-0.5">💖</span></span>
                   ) : (
-                    <span>Kik<span className="text-[var(--color-kik-accent)]">Watch</span></span>
+                    <span className="flex items-center gap-1 text-white">Mimi's <span className="text-[var(--color-kik-accent)]">Movies</span><span className="text-sm animate-love-pulse">💖</span></span>
                   )}
                 </Link>
                 {!isCollapsed && (
-                  <span className="text-[9px] text-gray-500 font-semibold tracking-wider mt-1 hover:text-gray-400 transition-colors uppercase">
-                    by krishnendu @ KikTro
+                  <span className="text-[9px] text-[var(--color-kik-muted)] font-bold tracking-wider mt-1 hover:text-white transition-colors uppercase select-text">
+                    made with love for Shirsa
                   </span>
                 )}
               </div>
@@ -96,7 +100,7 @@ export default function AppLayoutWrapper({ children }: { children: React.ReactNo
               <div className={`flex ${isCollapsed ? 'justify-center' : 'pl-3 pr-3'}`}>
                 <button
                   onClick={() => setIsCollapsed(!isCollapsed)}
-                  className={`flex items-center justify-center rounded-xl bg-blue-600 hover:bg-blue-700 text-white shadow-lg cursor-pointer hover:scale-105 transition-all duration-300 ${
+                  className={`flex items-center justify-center rounded-xl bg-[var(--color-kik-accent)] hover:bg-[var(--color-kik-cyan)] text-white shadow-lg cursor-pointer hover:scale-105 transition-all duration-300 ${
                     isCollapsed ? 'w-12 h-12' : 'w-full py-2.5 px-4 gap-3'
                   }`}
                   title={isCollapsed ? "Expand Sidebar" : "Collapse Sidebar"}
@@ -172,11 +176,12 @@ export default function AppLayoutWrapper({ children }: { children: React.ReactNo
                   <div className="flex flex-col gap-8">
                     <div className="flex items-center justify-between">
                       <div className="flex flex-col pl-2 select-none">
-                        <Link href="/" className="text-2xl font-bold tracking-tighter text-white leading-none">
-                          Kik<span className="text-[var(--color-kik-accent)]">Watch</span>
+                        <Link href="/" className="text-2xl font-bold tracking-tighter text-white leading-none flex items-center gap-1">
+                          Mimi's <span className="text-[var(--color-kik-accent)]">Movies</span>
+                          <span className="text-sm animate-love-pulse">💖</span>
                         </Link>
-                        <span className="text-[9px] text-gray-500 font-semibold tracking-wider mt-1 uppercase">
-                          by krishnendu @ KikTro
+                        <span className="text-[9px] text-[var(--color-kik-muted)] font-bold tracking-wider mt-1 uppercase">
+                          made with love for Shirsa
                         </span>
                       </div>
                       <button 
@@ -223,11 +228,12 @@ export default function AppLayoutWrapper({ children }: { children: React.ReactNo
               <Menu className="w-6 h-6" />
             </button>
             <div className="flex flex-col items-center select-none">
-              <Link href="/" className="text-xl font-bold tracking-tighter text-white leading-none">
-                Kik<span className="text-[var(--color-kik-accent)]">Watch</span>
+              <Link href="/" className="text-xl font-bold tracking-tighter text-white leading-none flex items-center gap-1">
+                Mimi's <span className="text-[var(--color-kik-accent)]">Movies</span>
+                <span className="text-xs animate-love-pulse">💖</span>
               </Link>
-              <span className="text-[8px] text-gray-400 font-semibold tracking-wider mt-0.5 uppercase">
-                by krishnendu @ KikTro
+              <span className="text-[8px] text-[var(--color-kik-muted)] font-bold tracking-wider mt-0.5 uppercase">
+                made with love for Shirsa
               </span>
             </div>
             <Link href="/search" className="text-white hover:text-gray-300 p-2">
